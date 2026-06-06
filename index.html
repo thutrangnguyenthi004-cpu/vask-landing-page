@@ -1,0 +1,917 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>VASK Virtual Assistant Starter Kit · @thy.grows</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500;1,600&family=Lora:ital,wght@0,400;0,500;0,600;1,400;1,500&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+
+/* ── TOKENS ─────────────────────────────────────────────── */
+:root {
+  --cream:#f8f1e9; --blue:#3174c2; --gold:#c9a961;
+  --ink:#2a2620; --ink-soft:#5c5448;
+  --cream-deep:#efe5d6; --blue-deep:#1f5189;
+  --success:#4a7c59; --alert:#c44536;
+  --font-headline:'Cormorant Garamond',serif;
+  --font-body:'Lora',Georgia,serif;
+  --font-mono:'JetBrains Mono','Courier New',monospace;
+  --space-1:8px;--space-2:16px;--space-3:24px;--space-4:32px;
+  --space-5:48px;--space-6:64px;--space-7:96px;--space-8:128px;--space-9:160px;
+}
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+body{
+  font-family:var(--font-body);font-size:17px;line-height:1.7;
+  color:var(--ink);background-color:var(--cream);overflow-x:hidden;
+  background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='200' height='200'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 0.165 0 0 0 0 0.149 0 0 0 0 0.125 0 0 0 0.08 0'/></filter><rect width='100%25' height='100%25' filter='url(%23n)'/></svg>");
+}
+a{color:inherit;text-decoration:none;}
+img{max-width:100%;height:auto;display:block;}
+
+/* ── TYPE ───────────────────────────────────────────────── */
+h1,h2,h3,h4{font-family:var(--font-headline);line-height:1.15;}
+.display{font-size:clamp(40px,5.4vw,64px);font-weight:600;line-height:1.06;}
+h1{font-size:clamp(34px,4.2vw,52px);font-weight:600;line-height:1.1;}
+h2{font-size:clamp(28px,3.2vw,40px);font-weight:600;line-height:1.18;}
+h3{font-size:clamp(20px,2.2vw,26px);font-weight:600;line-height:1.25;}
+.body-l{font-family:var(--font-body);font-size:clamp(17px,1.7vw,19px);line-height:1.7;}
+.body-s{font-size:clamp(14px,1.2vw,15px);line-height:1.6;color:var(--ink-soft);}
+.eyebrow{font-family:var(--font-mono);font-size:13px;font-weight:500;text-transform:uppercase;letter-spacing:.1em;color:var(--ink-soft);margin-bottom:var(--space-2);}
+
+/* ── EMPHASIS ───────────────────────────────────────────── */
+.em-bold{font-weight:600;color:var(--ink);}
+.em-italic{font-style:italic;}
+.em-serif-italic{font-family:var(--font-headline);font-style:italic;font-weight:500;font-size:1.1em;}
+.em-gold{font-style:italic;color:var(--gold);}
+.em-underline{text-decoration:underline;text-decoration-color:var(--gold);text-decoration-thickness:2px;text-underline-offset:4px;}
+.hl{background:linear-gradient(180deg,transparent 55%,rgba(201,169,97,.42) 55%);padding:0 3px;border-radius:1px;color:var(--ink);font-weight:500;}
+
+/* ── LAYOUT ─────────────────────────────────────────────── */
+.container{max-width:1200px;margin:0 auto;padding:0 var(--space-4);}
+.reading{max-width:720px;margin:0 auto;}
+.section{padding:var(--space-8) 0;}
+.section-accent{display:block;width:40px;height:2px;background:var(--gold);margin-bottom:var(--space-3);}
+@media(max-width:768px){.section{padding:var(--space-7) 0;}.container{padding:0 var(--space-3);}}
+
+/* ── BUTTONS ─────────────────────────────────────────────── */
+.btn-primary{display:inline-block;background:var(--blue);color:var(--cream);font-family:var(--font-body);font-weight:500;font-size:17px;padding:18px 36px;border:none;border-radius:2px;cursor:pointer;transition:background .2s,transform .15s,box-shadow .15s;text-align:center;}
+.btn-primary:hover{background:var(--blue-deep);transform:translateY(-2px);box-shadow:0 6px 20px rgba(49,116,194,.3);}
+.btn-primary:active{transform:translateY(0);}
+.btn-secondary{display:inline-block;background:transparent;color:var(--ink);font-family:var(--font-body);font-weight:500;font-size:17px;padding:18px 36px;border:1px solid var(--ink);border-radius:2px;cursor:pointer;transition:background .2s,transform .15s,box-shadow .15s;text-align:center;}
+.btn-secondary:hover{background:var(--cream-deep);transform:translateY(-2px);box-shadow:0 4px 12px rgba(42,38,32,.1);}
+.btn-full{width:100%;display:block;}
+.btn-primary:focus-visible,.btn-secondary:focus-visible,.btn-nav:focus-visible,a:focus-visible{outline:2px solid var(--gold);outline-offset:3px;border-radius:2px;}
+
+/* ── CARD ────────────────────────────────────────────────── */
+.card{background:var(--cream);border:1px solid var(--cream-deep);padding:40px;border-radius:2px;}
+.card-highlight{border:2px solid var(--gold);}
+
+/* ── NAV ─────────────────────────────────────────────────── */
+nav{position:sticky;top:0;z-index:200;height:72px;background:rgba(248,241,233,.95);backdrop-filter:blur(8px);border-bottom:1px solid var(--cream-deep);display:flex;align-items:center;}
+.nav-inner{width:100%;max-width:1200px;margin:0 auto;padding:0 var(--space-4);display:flex;align-items:center;justify-content:space-between;}
+.nav-logo{font-family:var(--font-headline);font-size:22px;font-weight:600;color:var(--ink);display:flex;align-items:baseline;gap:10px;}
+.nav-logo small{font-family:var(--font-mono);font-size:11px;font-weight:500;color:var(--ink-soft);letter-spacing:.15em;text-transform:uppercase;}
+.btn-nav{background:var(--blue);color:var(--cream);font-family:var(--font-body);font-size:14px;font-weight:500;padding:12px 24px;border-radius:2px;transition:background .2s;}
+.btn-nav:hover{background:var(--blue-deep);}
+
+/* ── HERO ────────────────────────────────────────────────── */
+.hero{padding:var(--space-9) 0 var(--space-8);}
+.hero-eyebrow{margin-bottom:var(--space-3);}
+.hero-h1{margin-bottom:var(--space-3);}
+.hero-sub{color:var(--ink-soft);margin-bottom:var(--space-5);}
+.hero-btns{display:flex;gap:var(--space-2);flex-wrap:wrap;margin-bottom:var(--space-6);}
+.stats-row{display:grid;grid-template-columns:repeat(3,1fr);max-width:720px;border:1px solid var(--cream-deep);}
+.stat-item{padding:var(--space-4) var(--space-3);text-align:center;border-right:1px solid var(--cream-deep);}
+.stat-item:last-child{border-right:none;}
+.stat-n{font-family:var(--font-headline);font-size:clamp(26px,3vw,36px);font-weight:600;color:var(--blue);line-height:1.1;display:block;margin-bottom:var(--space-1);}
+.stat-l{font-size:14px;color:var(--ink-soft);line-height:1.4;}
+.hero-grid{display:grid;grid-template-columns:1.5fr 1fr;gap:var(--space-7);align-items:center;}
+.hero-image-wrap{max-width:100%;width:100%;margin:0;overflow:hidden;border-radius:8px;position:relative;aspect-ratio:4/5;box-shadow:0 12px 40px rgba(42,38,32,.12);background:var(--cream-deep);display:flex;align-items:center;justify-content:center;}
+.hero-image-wrap img{width:100%;height:100%;object-fit:cover;object-position:center top;display:block;position:relative;z-index:1;}
+.hero-image-wrap::before{content:'Ảnh Minh Thy';position:absolute;font-family:var(--font-mono);font-size:13px;letter-spacing:.1em;color:var(--blue);text-transform:uppercase;z-index:0;}
+@media(max-width:900px){.hero-grid{grid-template-columns:1fr;gap:var(--space-5);}.hero-image-wrap{max-width:65%;margin:0 auto;}}
+@media(max-width:480px){.hero-image-wrap{max-width:85%;}}
+
+/* ── PAIN / FLAW LIST ────────────────────────────────────── */
+.ba-list{list-style:none;}
+.ba-list li{padding:20px 0;border-bottom:1px solid var(--cream-deep);font-size:18px;line-height:1.65;}
+.ba-list li:last-child{border-bottom:none;}
+
+/* ── PULLQUOTE ───────────────────────────────────────────── */
+.pullquote{border-left:3px solid var(--gold);padding-left:var(--space-3);margin-top:var(--space-5);font-family:var(--font-headline);font-style:italic;font-size:clamp(20px,2.2vw,24px);color:var(--ink-soft);line-height:1.4;}
+
+/* ── BRIDGE TO VA REVEAL ─────────────────────────────────── */
+.bridge-section{background:var(--cream-deep);}
+.bridge-hook{font-family:var(--font-headline);font-style:italic;font-size:clamp(22px,2.6vw,30px);color:var(--blue);text-align:center;margin-top:var(--space-5);line-height:1.3;}
+
+/* ── VA REVEAL ───────────────────────────────────────────── */
+.va-reveal-section{background:var(--cream);position:relative;}
+.va-reveal-section::before{content:'';position:absolute;top:0;left:0;right:0;height:4px;background:linear-gradient(90deg,var(--gold) 0%,var(--blue) 100%);}
+.va-grid{display:grid;grid-template-columns:1.3fr 1fr;gap:var(--space-6);align-items:center;margin-top:var(--space-5);}
+.va-text p{margin-bottom:var(--space-3);font-size:17px;line-height:1.75;}
+.va-image-wrap{aspect-ratio:1;border-radius:8px;overflow:hidden;position:relative;background:var(--cream-deep);display:flex;align-items:center;justify-content:center;box-shadow:0 8px 24px rgba(42,38,32,.08);}
+.va-image-wrap img{width:100%;height:100%;object-fit:cover;display:block;position:relative;z-index:1;}
+.va-image-wrap::before{content:'Ảnh Thy làm việc từ xa';position:absolute;font-family:var(--font-mono);font-size:13px;letter-spacing:.1em;color:var(--blue);text-transform:uppercase;text-align:center;padding:0 16px;z-index:0;}
+.va-stats-row{display:grid;grid-template-columns:repeat(3,1fr);gap:2px;margin-top:var(--space-5);background:var(--cream-deep);border:1px solid var(--cream-deep);}
+.va-stats-row .va-stat{background:var(--cream);padding:var(--space-4) var(--space-3);text-align:center;}
+.va-stats-row .va-stat-n{font-family:var(--font-headline);font-size:clamp(22px,2.4vw,28px);font-weight:600;color:var(--blue);line-height:1.15;margin-bottom:6px;display:block;}
+.va-stats-row .va-stat-l{font-size:14px;color:var(--ink-soft);line-height:1.45;}
+.va-not{margin-top:var(--space-5);padding:var(--space-4);background:var(--cream-deep);border-left:3px solid var(--gold);}
+.va-not .vn-label{font-family:var(--font-mono);font-size:13px;letter-spacing:.1em;text-transform:uppercase;color:var(--ink-soft);font-weight:600;margin-bottom:var(--space-2);}
+.va-not ul{list-style:none;}
+.va-not li{padding:8px 0 8px 24px;position:relative;color:var(--ink-soft);}
+.va-not li::before{content:'×';position:absolute;left:0;color:var(--alert);font-weight:600;}
+@media(max-width:768px){.va-grid{grid-template-columns:1fr;}.va-stats-row{grid-template-columns:1fr;}}
+
+/* ── MECHANISM ───────────────────────────────────────────── */
+.mech-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:2px;margin-top:var(--space-6);}
+.mech-item{padding:var(--space-4);border:1px solid var(--cream-deep);cursor:default;transition:border-color .2s,background .2s,transform .2s,box-shadow .2s;background:var(--cream);}
+.mech-item:hover{border-color:var(--gold);background:rgba(201,169,97,.04);transform:translateY(-3px);box-shadow:0 8px 24px rgba(42,38,32,.07);}
+.mech-n{font-family:var(--font-mono);font-size:13px;font-weight:500;color:var(--gold);margin-bottom:var(--space-2);}
+.mech-item h3{margin-bottom:var(--space-2);font-size:clamp(18px,2vw,22px);}
+.mech-item p{font-size:16px;color:var(--ink-soft);line-height:1.7;}
+@media(max-width:768px){.mech-grid{grid-template-columns:1fr;}}
+
+/* ── CURRICULUM ──────────────────────────────────────────── */
+.cur-list{margin-top:var(--space-6);}
+.cur-item{display:grid;grid-template-columns:auto 1fr;gap:var(--space-3);align-items:start;padding:28px 32px;border:1px solid var(--cream-deep);background:var(--cream);margin-bottom:12px;border-radius:4px;transition:border-color .2s,box-shadow .2s,transform .2s;}
+.cur-item:hover{border-color:var(--gold);box-shadow:0 8px 22px rgba(42,38,32,.08);transform:translateY(-2px);}
+.cur-n{align-self:start;display:inline-block;font-family:var(--font-mono);font-size:12px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--gold);background:var(--cream-deep);padding:7px 12px;border-radius:2px;white-space:nowrap;}
+.cur-content h3{font-size:clamp(20px,2.2vw,26px);font-weight:600;margin-bottom:4px;}
+.cur-tagline{font-family:var(--font-body);font-style:italic;font-size:clamp(15px,1.5vw,17px);color:var(--ink-soft);margin-bottom:var(--space-2);}
+.cur-content p{font-size:15px;color:var(--ink-soft);margin-bottom:var(--space-2);line-height:1.65;}
+.tags{margin-top:var(--space-2);}
+.tag{display:inline-block;font-family:var(--font-mono);font-size:12px;padding:6px 12px;background:var(--cream-deep);color:var(--ink);border-radius:2px;margin-right:8px;margin-top:6px;}
+@media(max-width:768px){.cur-item{grid-template-columns:1fr;padding:20px;}.cur-n{justify-self:start;}}
+
+/* ── OUTCOMES ────────────────────────────────────────────── */
+.outcome-list{list-style:none;margin-top:var(--space-5);counter-reset:item;}
+.outcome-list li{display:grid;grid-template-columns:60px 1fr;gap:var(--space-3);padding:24px 0;border-bottom:1px solid var(--cream-deep);align-items:start;}
+.outcome-list li:last-child{border-bottom:none;}
+.outcome-list li::before{content:counter(item,decimal-leading-zero);counter-increment:item;font-family:var(--font-headline);font-weight:600;font-style:italic;font-size:32px;color:var(--gold);}
+.outcome-list .outcome-body{font-size:18px;line-height:1.55;color:var(--ink);font-family:var(--font-headline);font-weight:500;}
+.outcome-list .outcome-body b{font-weight:600;}
+
+/* ── FOUNDER STORY 2-COL ─────────────────────────────────── */
+.founder-section{background:var(--cream-deep);}
+.founder-grid{display:grid;grid-template-columns:1.3fr 1fr;gap:var(--space-7);align-items:start;}
+.founder-prose p{margin-bottom:var(--space-3);font-size:17px;line-height:1.8;}
+.founder-divider{width:60px;margin:var(--space-5) 0;height:1px;border:none;background:var(--gold);}
+.founder-signature{font-family:var(--font-headline);font-style:italic;font-size:26px;color:var(--blue);margin-top:var(--space-5);}
+.founder-photo-sticky{position:sticky;top:96px;}
+.founder-photo-frame{width:100%;border-radius:8px;overflow:hidden;position:relative;aspect-ratio:3/4;box-shadow:0 12px 40px rgba(42,38,32,.12);background:var(--cream);display:flex;align-items:center;justify-content:center;}
+.founder-photo-frame img{width:100%;height:100%;object-fit:cover;object-position:center 75%;display:block;position:relative;z-index:1;}
+.founder-photo-cap{display:block;text-align:center;font-family:var(--font-mono);font-size:13px;letter-spacing:.05em;color:var(--ink-soft);margin-top:var(--space-3);}
+@media(max-width:900px){.founder-grid{grid-template-columns:1fr;gap:var(--space-5);}.founder-photo-sticky{position:static;}.founder-photo-frame{max-width:440px;margin:0 auto;}}
+
+/* ── TESTIMONIALS ────────────────────────────────────────── */
+.testimonial-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:var(--space-3);margin-top:var(--space-5);}
+.testimonial-card{background:var(--cream);border:1px solid var(--cream-deep);border-radius:4px;overflow:hidden;display:flex;flex-direction:column;transition:border-color .2s,box-shadow .2s,transform .2s;}
+.testimonial-card:hover{border-color:var(--gold);box-shadow:0 8px 22px rgba(42,38,32,.08);transform:translateY(-2px);}
+.testimonial-card img{width:100%;height:auto;display:block;}
+.testimonial-card .testimonial-caption{padding:14px 18px;font-family:var(--font-mono);font-size:12px;color:var(--ink-soft);letter-spacing:.04em;border-top:1px solid var(--cream-deep);background:var(--cream);}
+.testimonial-card .testimonial-caption b{color:var(--blue);font-weight:600;}
+.testimonial-grid.tall .testimonial-card:nth-child(4),
+.testimonial-grid.tall .testimonial-card:nth-child(5){grid-column:span 1;}
+@media(max-width:900px){.testimonial-grid{grid-template-columns:repeat(2,1fr);}}
+@media(max-width:600px){.testimonial-grid{grid-template-columns:1fr;}}
+
+/* ── PRICING (vertical value stack) ──────────────────────── */
+.pricing-section{background:var(--cream-deep);}
+.vs-vertical{margin-top:var(--space-5);border:1px solid var(--cream-deep);background:var(--cream);border-radius:6px;overflow:hidden;}
+.vs-row{display:grid;grid-template-columns:80px 1fr auto;gap:var(--space-3);align-items:center;padding:var(--space-3) var(--space-4);border-bottom:1px solid var(--cream-deep);transition:background .2s;}
+.vs-row:last-child{border-bottom:none;}
+.vs-row:hover{background:rgba(201,169,97,.05);}
+.vs-row .vs-num{font-family:var(--font-mono);font-size:13px;font-weight:600;color:var(--gold);letter-spacing:.06em;}
+.vs-row .vs-body{display:flex;flex-direction:column;gap:4px;}
+.vs-row .vs-label{font-family:var(--font-mono);font-size:11px;color:var(--ink-soft);letter-spacing:.06em;text-transform:uppercase;}
+.vs-row .vs-name{font-family:var(--font-headline);font-size:clamp(19px,2vw,22px);font-weight:600;color:var(--ink);line-height:1.25;}
+.vs-row .vs-desc{font-size:14px;color:var(--ink-soft);line-height:1.55;}
+.vs-row .vs-price-tag{font-family:var(--font-headline);font-size:clamp(20px,2vw,24px);font-weight:600;color:var(--gold);white-space:nowrap;}
+.vs-row .vs-price-tag.vs-price-strike{text-decoration:line-through;text-decoration-color:rgba(196,69,54,.55);text-decoration-thickness:3px;color:var(--ink-soft);}
+.vs-row-total{background:linear-gradient(180deg,var(--cream-deep) 0%,#f0e3cd 100%);border-top:2px solid var(--gold)!important;border-bottom:none!important;padding:var(--space-4) var(--space-4)!important;}
+.vs-row-total .vs-num{font-family:var(--font-headline);font-size:clamp(28px,3vw,40px);color:var(--gold);font-weight:600;}
+.vs-row-total .vs-label{color:var(--blue);font-weight:600;}
+.vs-row-total .vs-name{font-size:clamp(20px,2.2vw,24px);color:var(--ink);font-weight:600;}
+.vs-row-total .vs-desc{color:var(--ink-soft);font-style:italic;}
+.vs-row-total .vs-price-tag{font-size:clamp(26px,2.6vw,32px);}
+@media(max-width:768px){.vs-row{grid-template-columns:1fr;gap:var(--space-1);padding:var(--space-3);}.vs-row .vs-price-tag{justify-self:start;font-size:18px;}}
+
+/* total + CTA block */
+.price-anchor{margin-top:var(--space-6);text-align:center;background:linear-gradient(180deg,#fffaf0 0%,#f8f1e9 100%);border:2px solid var(--gold);border-radius:6px;padding:var(--space-6) var(--space-5);position:relative;}
+.price-anchor .vs-total-label{font-family:var(--font-mono);font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-soft);margin-bottom:var(--space-1);}
+.price-anchor .vs-total-value{font-family:var(--font-headline);font-size:clamp(30px,4vw,44px);font-weight:600;color:var(--ink-soft);line-height:1.05;text-decoration:line-through;text-decoration-color:rgba(196,69,54,.5);text-decoration-thickness:3px;}
+.price-divider{width:60px;height:1px;background:var(--cream-deep);margin:var(--space-4) auto;}
+.price-anchor .pay-today-label{font-family:var(--font-mono);font-size:14px;letter-spacing:.08em;text-transform:uppercase;color:var(--blue);margin-bottom:var(--space-1);}
+.price-anchor .new-price{display:block;font-family:var(--font-headline);font-size:clamp(56px,8vw,92px);font-weight:600;color:var(--blue);line-height:1;}
+.price-anchor .save-badge{display:inline-flex;align-items:center;gap:8px;background:var(--success);color:var(--cream);font-family:var(--font-mono);font-size:14px;font-weight:600;padding:10px 18px;border-radius:2px;margin-top:var(--space-3);box-shadow:0 4px 14px rgba(74,124,89,.25);}
+.price-cta-wrap{margin-top:var(--space-5);}
+.price-cta-wrap .btn-primary{font-size:19px;padding:22px 48px;}
+.price-note-comment{margin-top:var(--space-3);font-size:14px;color:var(--ink-soft);}
+.price-note-comment b{color:var(--ink);}
+
+/* COUNTDOWN below price */
+.countdown-block{margin-top:var(--space-7);max-width:640px;margin-left:auto;margin-right:auto;text-align:center;}
+.countdown-block .cd-eyebrow{font-family:var(--font-mono);font-size:12px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--ink-soft);margin-bottom:var(--space-3);}
+.countdown{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;}
+.cd-box{background:var(--cream);border:1px solid var(--cream-deep);padding:var(--space-3) var(--space-2);border-radius:4px;}
+.cd-n{font-family:var(--font-headline);font-size:clamp(32px,4vw,48px);font-weight:600;color:var(--blue);display:block;line-height:1;font-variant-numeric:tabular-nums;}
+.cd-l{font-family:var(--font-mono);font-size:11px;color:var(--ink-soft);text-transform:uppercase;letter-spacing:.1em;display:block;margin-top:8px;}
+.countdown-caption{margin-top:var(--space-3);font-family:var(--font-mono);font-size:12px;color:var(--ink-soft);letter-spacing:.05em;text-transform:uppercase;}
+
+/* ── TWO CHOICES ─────────────────────────────────────────── */
+.choices-grid{display:grid;grid-template-columns:1fr 1fr;gap:var(--space-3);margin-top:var(--space-5);}
+.choice-card{background:var(--cream);border:1px solid var(--cream-deep);border-radius:4px;padding:36px;display:flex;flex-direction:column;}
+.choice-card.chosen{background:#fffaf0;border:2px solid var(--gold);box-shadow:0 12px 32px rgba(201,169,97,.18);}
+.ch-num{font-family:var(--font-mono);font-size:13px;letter-spacing:.1em;text-transform:uppercase;color:var(--gold);font-weight:600;margin-bottom:var(--space-3);}
+.ch-title{font-family:var(--font-headline);font-size:clamp(22px,2.4vw,26px);font-weight:600;color:var(--blue-deep);margin-bottom:var(--space-2);line-height:1.25;}
+.ch-body{font-size:16px;line-height:1.7;color:var(--ink-soft);}
+@media(max-width:768px){.choices-grid{grid-template-columns:1fr;}}
+@media(max-width:768px){.bank-grid{grid-template-columns:1fr!important;}.qr-wrap{max-width:240px;margin:0 auto;}}
+
+/* ── FAQ ─────────────────────────────────────────────────── */
+.faq-list{margin-top:var(--space-5);}
+details{border-bottom:1px solid var(--cream-deep);padding:24px 0;transition:color .2s;}
+details:first-of-type{border-top:1px solid var(--cream-deep);}
+summary{font-family:var(--font-headline);font-size:clamp(18px,2vw,22px);font-weight:500;cursor:pointer;list-style:none;display:flex;justify-content:space-between;align-items:center;transition:color .2s;}
+summary::-webkit-details-marker{display:none;}
+summary::after{content:'+';font-family:var(--font-mono);font-size:20px;color:var(--gold);flex-shrink:0;margin-left:var(--space-3);}
+details[open] summary{color:var(--blue);}
+details[open] summary::after{content:'−';}
+details p{padding-top:var(--space-2);font-size:17px;color:var(--ink-soft);line-height:1.75;margin-bottom:var(--space-2);animation:faq-open .3s ease;}
+details p:last-child{margin-bottom:0;}
+@keyframes faq-open{from{opacity:0;transform:translateY(-6px);}to{opacity:1;transform:translateY(0);}}
+@media(prefers-reduced-motion:reduce){details p{animation:none;}}
+
+/* ── FOOTER / CLOSING ────────────────────────────────────── */
+.closing-section{text-align:center;padding:var(--space-8) 0;}
+.closing-section h2{margin-bottom:var(--space-3);}
+.closing-section .body-l{max-width:600px;margin:0 auto var(--space-5);color:var(--ink-soft);}
+.footer-divider{border:none;border-top:1px solid var(--cream-deep);margin:var(--space-7) 0 var(--space-4);}
+.footer-row{display:flex;justify-content:center;align-items:center;gap:var(--space-4);}
+.footer-copy{font-size:14px;color:var(--ink-soft);}
+
+/* ── SCROLL REVEAL ───────────────────────────────────────── */
+.reveal{opacity:0;transform:translateY(24px);transition:opacity .6s ease,transform .6s ease;}
+.reveal.visible{opacity:1;transform:translateY(0);}
+.reveal-delay-1{transition-delay:.1s;}
+.reveal-delay-2{transition-delay:.2s;}
+.reveal-delay-3{transition-delay:.3s;}
+@media(prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none;transition:none;}}
+
+/* ── STICKY CTA BAR ──────────────────────────────────────── */
+.sticky-bar{position:fixed;bottom:0;left:0;right:0;z-index:300;background:var(--ink);color:var(--cream);padding:16px var(--space-4);display:flex;align-items:center;justify-content:space-between;gap:var(--space-3);transform:translateY(100%);transition:transform .4s ease;box-shadow:0 -4px 24px rgba(42,38,32,.2);}
+.sticky-bar.show{transform:translateY(0);}
+.sticky-bar-text{font-size:15px;font-family:var(--font-body);line-height:1.4;}
+.sticky-bar-text strong{font-family:var(--font-headline);font-size:18px;display:block;}
+.sticky-bar .btn-primary{white-space:nowrap;padding:14px 28px;font-size:15px;flex-shrink:0;}
+@media(max-width:480px){.sticky-bar-text{display:none;}.sticky-bar{justify-content:center;}.sticky-bar .btn-primary{width:100%;text-align:center;}}
+
+</style>
+</head>
+<body>
+
+<!-- STICKY CTA BAR -->
+<div class="sticky-bar" id="stickyBar">
+  <div class="sticky-bar-text">
+    <strong>VASK Virtual Assistant Starter Kit</strong>
+    333.000đ . 3 buổi khởi động
+  </div>
+  <a href="#dang-ky" class="btn-primary">Đăng ký VASK</a>
+</div>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-inner">
+    <span class="nav-logo">VASK <small>. @thy.grows</small></span>
+    <a href="#dang-ky" class="btn-nav">Đăng ký 333.000đ</a>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero section">
+  <div class="container">
+    <div class="reading" style="max-width:860px;text-align:center;margin:0 auto;">
+      <p class="eyebrow hero-eyebrow" style="display:block;">VASK | VIRTUAL ASSISTANT STARTER KIT</p>
+      <h1 class="display hero-h1">Cách kiếm thêm <em class="em-gold">2 đến 3 triệu mỗi tháng</em>, từ chính kỹ năng văn phòng bạn đã làm hàng ngày.</h1>
+      <p class="body-l hero-sub" style="max-width:720px;margin-left:auto;margin-right:auto;">2 đến 3 tiếng mỗi ngày. Không cần bỏ 9-5. Không học kỹ năng mới. Không cần tiếng Anh.</p>
+      <p class="body-l hero-sub" style="margin-top:calc(var(--space-2) * -1);max-width:720px;margin-left:auto;margin-right:auto;">Founder sẵn sàng trả tiền cho việc bạn đang làm miễn phí trong văn phòng. <span class="hl">VASK</span> là 3 buổi giúp bạn biết kỹ năng nào, đóng gói ra sao, và có khách đầu tiên trong 30 ngày.</p>
+      <div class="hero-btns" style="justify-content:center;">
+        <a href="#dang-ky" class="btn-primary">Đăng ký VASK</a>
+        <a href="#noi-dung" class="btn-secondary">Xem 3 buổi học</a>
+      </div>
+      <div class="stats-row reveal" style="max-width:720px;margin:var(--space-5) auto 0;">
+        <div class="stat-item"><span class="stat-n">2 đến 3tr</span><span class="stat-l">1 hợp đồng VA<br>mỗi tháng, lặp lại</span></div>
+        <div class="stat-item"><span class="stat-n">2 đến 3 tiếng</span><span class="stat-l">Mỗi ngày, song song<br>không động vào 9-5</span></div>
+        <div class="stat-item"><span class="stat-n">30 ngày</span><span class="stat-l">Khung đến khách hàng<br>đầu tiên</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 3. PAIN: NAME THE ADVICE -->
+<section class="section" id="pain">
+  <div class="container">
+    <div class="reading">
+      <span class="section-accent"></span>
+      <p class="eyebrow">BẠN ĐÃ NGHE CÂU NÀY</p>
+      <h2>"Muốn tự do tài chính? <em class="em-gold">Bỏ 9-5 đi.</em>"</h2>
+      <p class="body-l" style="margin-top:var(--space-3);color:var(--ink-soft);">100 lần. Trên Instagram, LinkedIn, podcast, reel của những người sáng dậy không cần báo thức, đi cafe giữa tuần như thể cuối tuần.</p>
+      <p class="body-l" style="margin-top:var(--space-3);">Họ bảo bạn: <span class="hl">nghỉ việc đi</span>. Và bạn đã thật sự cân nhắc.</p>
+    </div>
+  </div>
+</section>
+
+<!-- 4. WHY IT FEELS TRUE: BẠN ĐÃ MUỐN TIN -->
+<section class="section" id="muon-tin" style="background:var(--cream-deep);">
+  <div class="container">
+    <div class="reading">
+      <p class="eyebrow">BẠN ĐÃ MUỐN TIN</p>
+      <h2>Nghe quyết liệt. Như thoát khỏi cái lồng.<br><em class="em-gold">Một phần trong bạn muốn tin.</em></h2>
+      <p class="body-l" style="margin-top:var(--space-3);color:var(--ink-soft);">Mỗi cuối tháng nhận lương, bạn vẫn lo. Mỗi đợt cắt giảm trong công ty, bạn vẫn nín thở. Bạn nghĩ: nếu mình dám như họ, có lẽ mình sẽ tự do.</p>
+      <blockquote class="pullquote">Thy hiểu. 4 năm trước, Thy cũng muốn tin.</blockquote>
+      <p class="body-l" style="margin-top:var(--space-5);">Đến lúc Thy nhận ra: lời khuyên đó <span class="hl">không sai</span>. Nó chỉ thiếu một câu rất quan trọng ở đầu.</p>
+    </div>
+  </div>
+</section>
+
+<!-- 5. THE FLAW: PHẦN CUỐI CÂU CHUYỆN -->
+<section class="section" id="phan-cuoi">
+  <div class="container">
+    <div class="reading">
+      <span class="section-accent"></span>
+      <p class="eyebrow">PHẦN CUỐI CÂU CHUYỆN</p>
+      <h2>Họ kể bạn phần cuối câu chuyện của họ.<br><em class="em-gold">Họ quên kể phần đầu.</em></h2>
+      <ul class="ba-list" style="margin-top:var(--space-5);">
+        <li>Lúc họ "bỏ 9-5", họ đã có <span class="hl">6 tháng thu nhập phụ ổn định</span>.</li>
+        <li>Lúc họ "bỏ công việc độc hại", họ đã có <span class="hl">3 khách hàng trả tiền đều mỗi tháng</span>.</li>
+        <li>Lúc họ "quyết đoán", họ đã có <span class="hl">ngân sách đủ sống không cần lương</span>.</li>
+      </ul>
+      <p style="font-family:var(--font-headline);font-style:italic;font-size:clamp(22px,2.6vw,28px);margin-top:var(--space-5);color:var(--ink);line-height:1.3;">Lời khuyên không sai. Nó chỉ <em class="em-gold">không dành cho bạn của ngày 0.</em></p>
+    </div>
+  </div>
+</section>
+
+<!-- 6. FLIP: XÂY CÁI THỨ 2 -->
+<section class="section" id="cai-thu-2" style="background:var(--cream-deep);">
+  <div class="container">
+    <div class="reading">
+      <p class="eyebrow">CÁCH PHỤ NỮ THÔNG MINH ĐI</p>
+      <h2>Bạn không cần bỏ việc.<br><em class="em-gold">Bạn cần xây cái thứ 2</em> trong lúc vẫn còn cái thứ 1 làm điểm tựa.</h2>
+      <p class="body-l" style="margin-top:var(--space-3);color:var(--ink-soft);">9-5 không phải kẻ thù của bạn. 9-5 là <span class="hl">nền móng nuôi bạn sống</span> trong lúc bạn xây phiên bản tiếp theo của chính mình. Tiền thuê nhà vẫn trả đúng hạn. Bữa ăn vẫn đầy.</p>
+      <p class="body-l" style="margin-top:var(--space-4);font-style:italic;color:var(--ink);">Vậy cái thứ 2 đó là gì?</p>
+    </div>
+  </div>
+</section>
+
+<!-- 7. BRIDGE TO VA REVEAL -->
+<section class="section bridge-section" id="cai-thu-2-la-gi">
+  <div class="container">
+    <div class="reading">
+      <p class="eyebrow">TẠI SAO LẠI LÀ CÁI THỨ 2 ĐÓ</p>
+      <h2>Phần lớn lựa chọn mà người ta hay gợi ý<br><em class="em-gold">đều bắt bạn học lại từ đầu.</em></h2>
+
+      <ul class="ba-list" style="margin-top:var(--space-5);">
+        <li><b style="color:var(--ink);">Kinh doanh online, affiliate, kiếm tiền online</b>. Bạn phải học chạy quảng cáo, kéo lưu lượng truy cập, tối ưu chuyển đổi. 6 đến 12 tháng học. Tỷ lệ thành công thấp. Phần lớn bỏ giữa chừng.</li>
+        <li><b style="color:var(--ink);">Bán hàng dropshipping, nhập hàng về bán</b>. Bạn phải học vận hành chuỗi cung ứng, chăm sóc đơn hàng, đổi trả, quảng cáo. Cần một số vốn ban đầu để nhập hàng. Rủi ro hàng tồn.</li>
+        <li><b style="color:var(--ink);">Freelance trên các sàn quốc tế</b>. Bạn cạnh tranh với người làm 4 đến 5 đô một giờ. Người Việt mới vào, 0 đánh giá, gần như không có cửa thắng những hồ sơ trong tháng đầu.</li>
+      </ul>
+
+      <p class="body-l" style="margin-top:var(--space-5);color:var(--ink-soft);">Tất cả đều bắt bạn <span class="hl">học một kỹ năng hoàn toàn mới</span>. Đầu tư thời gian. Đầu tư vốn. Và phần lớn không thành công vì bạn không có nền tảng từ trước.</p>
+
+      <p style="font-family:var(--font-headline);font-style:italic;font-size:clamp(22px,2.6vw,30px);margin-top:var(--space-5);color:var(--ink);line-height:1.35;">Cái thứ 2 đúng nghĩa phải <em class="em-gold">tận dụng được kỹ năng bạn đã có ở 9-5.</em></p>
+
+      <p class="body-l" style="margin-top:var(--space-4);color:var(--ink-soft);">Không học mới. Không cần vốn. Không cạnh tranh giá toàn cầu. Làm song song giờ hành chính được. Và có người trả tiền cho nó ngay trong 30 ngày tới.</p>
+
+      <p class="bridge-hook">Đây là cái thứ 2 đó.</p>
+    </div>
+  </div>
+</section>
+
+<!-- 8. VA REVEAL -->
+<section class="section va-reveal-section" id="va-la-gi">
+  <div class="container">
+    <div class="reading">
+      <p class="eyebrow">TRỢ LÝ TỪ XA</p>
+      <h2>Đây là <em class="em-gold">trợ lý từ xa</em>.<br>Không có gì khác hơn thế.</h2>
+    </div>
+
+    <div class="va-grid" style="max-width:1080px;margin-left:auto;margin-right:auto;">
+      <div class="va-text">
+        <p>Hãy nghĩ tất cả những việc bạn đang làm mỗi ngày tại công ty. Soạn email cho sếp, sắp xếp lịch họp, chuẩn bị tài liệu, theo dõi tiến độ công việc.</p>
+        <p>Bây giờ tưởng tượng: thay vì làm những việc đó cho công ty của người khác, bạn làm chính những việc đó <span class="hl">cho một founder đang xây dựng doanh nghiệp riêng của họ</span>.</p>
+        <p>Đó là trợ lý từ xa. Tiếng Anh: <strong>Virtual Assistant</strong>. Viết tắt: <strong>VA</strong>.</p>
+        <p>Gọi là "từ xa" vì bạn không cần ngồi chung văn phòng với họ. Bạn làm việc qua email, Notion, Google Drive, Slack. Chính những công cụ rất nhiều công ty hành chính đang dùng mỗi ngày.</p>
+        <p style="font-style:italic;color:var(--ink-soft);"><strong style="color:var(--ink);">KHÔNG phải</strong> chatbot AI. Trợ lý từ xa là người thật, làm việc thật, cho founder thật.</p>
+      </div>
+      <div class="va-image-wrap">
+        <img src="assets/thy-fuji.png" alt="Thy làm việc từ xa, sống tự do hơn" loading="lazy">
+      </div>
+    </div>
+
+    <div style="max-width:1080px;margin:var(--space-6) auto 0;">
+      <div class="va-stats-row reveal">
+        <div class="va-stat">
+          <span class="va-stat-n">1 hợp đồng</span>
+          <span class="va-stat-l">≈ 2 đến 3 triệu<br>mỗi tháng</span>
+        </div>
+        <div class="va-stat">
+          <span class="va-stat-n">2 hợp đồng</span>
+          <span class="va-stat-l">≈ 4 đến 6 triệu<br>song song 9-5</span>
+        </div>
+        <div class="va-stat">
+          <span class="va-stat-n">Founder Việt</span>
+          <span class="va-stat-l">CEO startup nhỏ<br>không cần tiếng Anh</span>
+        </div>
+      </div>
+
+      <div class="va-not">
+        <p class="vn-label">VA không phải</p>
+        <ul>
+          <li>chatbot AI hay tổng đài điện thoại</li>
+          <li>MMO, affiliate, dropshipping hay kêu gọi đầu tư</li>
+          <li>cần học một kỹ năng hoàn toàn mới từ con số 0</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 9. MECHANISM: 40% SẴN SÀNG -->
+<section class="section" id="mechanism">
+  <div class="container">
+    <div class="reading">
+      <p class="eyebrow">TẠI SAO BẠN ĐÃ 40% SẴN SÀNG</p>
+      <h2>9-5 của bạn đã giúp bạn 40% sẵn sàng nhận job VA.<br><em class="em-gold">Bạn không bắt đầu từ con số 0.</em></h2>
+    </div>
+    <div class="mech-grid reveal" style="margin-top:var(--space-6);">
+      <div class="mech-item">
+        <p class="mech-n">01</p>
+        <h3>Skill bạn đã có</h3>
+        <p>Email, lịch họp, chăm sóc khách hàng, xử lý task đơn giản, hỗ trợ vận hành. <span class="hl">Đây là những kỹ năng bạn đã làm mỗi ngày.</span> Founder của một business nhỏ sẵn sàng trả 2 đến 3 triệu mỗi tháng để có người làm đúng những việc đó.</p>
+      </div>
+      <div class="mech-item">
+        <p class="mech-n">02</p>
+        <h3>Bạn không cần</h3>
+        <p>Không cần bỏ 9-5. Không cần 10.000 follower. Không cần tiếng Anh. Không cần thương hiệu cá nhân. Không cần Upwork hay Fiverr. <span class="hl">Bạn chỉ cần biết cách đóng gói và tiếp cận đúng người.</span></p>
+      </div>
+      <div class="mech-item">
+        <p class="mech-n">03</p>
+        <h3>1 founder = đủ</h3>
+        <p>Bạn chỉ cần <span class="hl">1 founder thấy bạn đáng tin</span>. 1 founder mở cánh cửa. n job tiếp theo tự đến qua giới thiệu. 2 đến 3 triệu mỗi tháng, đều đặn, song song 9-5.</p>
+      </div>
+    </div>
+    <p style="font-family:var(--font-headline);font-style:italic;font-size:clamp(18px,2vw,22px);text-align:center;max-width:680px;margin:var(--space-6) auto 0;color:var(--ink-soft);">"Người dũng cảm nhất không công khai nghỉ việc trên Instagram. Là <em class="em-gold">người xây âm thầm</em>, còn giữ được cái đã có."</p>
+  </div>
+</section>
+
+<!-- 10. CURRICULUM: 3 BUỔI -->
+<section class="section" id="noi-dung" style="background:var(--cream-deep);">
+  <div class="container">
+    <div class="reading" style="margin-bottom:var(--space-5);">
+      <p class="eyebrow">LỘ TRÌNH VASK</p>
+      <h2>3 buổi khởi động.<br><em class="em-gold">Từ "chưa biết VA là gì" đến "biết tiếp cận khách đầu tiên".</em></h2>
+      <p class="body-l" style="font-style:italic;margin-top:var(--space-3);color:var(--ink-soft);">Đây không phải danh sách bài học. Đây là lộ trình từ hôm nay đến khách hàng đầu tiên trong 30 ngày.</p>
+    </div>
+    <div class="cur-list">
+      <div class="cur-item">
+        <div class="cur-n">Buổi 01 . Record</div>
+        <div class="cur-content">
+          <h3>DEFINING</h3>
+          <p class="cur-tagline">Vì sao 9-5 đã giúp bạn 40% sẵn sàng</p>
+          <p>Xác định <strong>chuyên môn trợ lý từ xa</strong> của bạn, dựa trên kỹ năng văn phòng nhiều năm bạn đã làm.</p>
+          <p>Xác định <strong>phạm vi công việc</strong> bạn sẽ cung cấp cho khách hàng. Cụ thể, đóng gói được.</p>
+          <p>Nhìn ra vì sao 9-5 không phải là cái lồng. Nó là nền móng cho cái thứ 2 bạn đang chuẩn bị xây.</p>
+          <div class="tags"><span class="tag">chuyên môn</span><span class="tag">phạm vi dịch vụ</span><span class="tag">đóng gói kỹ năng</span></div>
+        </div>
+      </div>
+      <div class="cur-item">
+        <div class="cur-n">Buổi 02 . Record</div>
+        <div class="cur-content">
+          <h3>BECOMING</h3>
+          <p class="cur-tagline">Khách hàng đầu tiên trong 30 ngày</p>
+          <p>Kế hoạch cho <strong>1 ngày VA song song giờ hành chính</strong>. 2 đến 3 tiếng mỗi ngày. Không ảnh hưởng 9-5.</p>
+          <p>Cách <strong>thu phục khách hàng đầu tiên</strong> kể cả khi bạn chưa có kinh nghiệm remote, chưa có portfolio, chưa có thương hiệu cá nhân.</p>
+          <p>Giải đáp câu hỏi quan trọng nhất: <span class="hl">làm thế nào để có khách hàng đầu tiên trong 30 ngày tới</span>.</p>
+          <div class="tags"><span class="tag">lịch song song 9-5</span><span class="tag">tiếp cận khách</span><span class="tag">30 ngày</span></div>
+        </div>
+      </div>
+      <div class="cur-item">
+        <div class="cur-n">Buổi 03 . Live với Thy</div>
+        <div class="cur-content">
+          <h3>AI BONUS</h3>
+          <p class="cur-tagline">Cập nhật AI vào lộ trình | Live trực tiếp với Thy</p>
+          <p>Buổi <strong>live trực tiếp</strong> với Thy, không phải record. Cập nhật cách ứng dụng AI vào lộ trình làm việc và tiếp cận khách hàng tiềm năng.</p>
+          <p>Cách vận dụng AI vào <strong>lộ trình làm việc của VA</strong>: viết email, tóm tắt nội dung, lên lịch, hỗ trợ khách hàng.</p>
+          <p>Cách vận dụng AI vào <strong>tiếp cận khách hàng tiềm năng</strong>: tìm founder phù hợp, viết tin nhắn đầu tiên không bị spam.</p>
+          <div class="tags"><span class="tag">live với Thy</span><span class="tag">AI workflow</span><span class="tag">cập nhật mới</span></div>
+        </div>
+      </div>
+    </div>
+    <p style="font-family:var(--font-headline);font-style:italic;font-size:clamp(18px,2vw,22px);text-align:center;margin-top:var(--space-6);color:var(--ink-soft);">"Mỗi buổi là một bước. Bước cuối cùng không phải hoàn thành chương trình. Bước cuối cùng là <em class="em-gold">tiếp cận khách đầu tiên trong tay.</em>"</p>
+  </div>
+</section>
+
+<!-- 11. OUTCOMES -->
+<section class="section" id="outcomes">
+  <div class="container reading">
+    <p class="eyebrow">SAU CHƯƠNG TRÌNH</p>
+    <h2>Sau chương trình <em class="em-gold">bạn sẽ:</em></h2>
+    <p class="body-l" style="margin-top:var(--space-3);color:var(--ink-soft);">Không phải lý thuyết VA chung chung. Không phải động lực để rồi quay lại 9-5 hôm sau. Đây là 5 thứ cụ thể bạn cầm trong tay khi đi đủ 3 buổi và làm đúng workbook.</p>
+    <ol class="outcome-list">
+      <li><span class="outcome-body">Xác định <b>chuyên môn trợ lý từ xa</b> từ kỹ năng văn phòng nhiều năm của bạn.</span></li>
+      <li><span class="outcome-body">Xác định <b>phạm vi công việc</b> bạn sẽ cung cấp cho khách hàng.</span></li>
+      <li><span class="outcome-body">Tạo <b>bảng kế hoạch thực thi dịch vụ trợ lý từ xa</b> cho khách hàng.</span></li>
+      <li><span class="outcome-body">Xây dựng <b>kế hoạch tiếp cận khách hàng tiềm năng</b>.</span></li>
+      <li><span class="outcome-body">Biết cách <b>ứng dụng AI</b> vào lộ trình làm việc và tiếp cận khách hàng tiềm năng.</span></li>
+    </ol>
+  </div>
+</section>
+
+<!-- 12. FOUNDER STORY: 2-COL -->
+<section class="section founder-section" id="founder">
+  <div class="container">
+    <div class="founder-grid">
+      <div>
+        <p class="eyebrow">LỜI NHẮN TỪ THY</p>
+        <h2>Thy mất 4 năm đi một mình.<br><em class="em-gold">Bạn không cần đi lại con đường đó.</em></h2>
+
+        <div class="founder-prose" style="margin-top:var(--space-5);">
+          <p>5 năm trước, một <span class="hl">form tuyển dụng đã quá deadline</span> thay đổi cả cuộc đời Thy.</p>
+          <p>Lúc đó, Thy không apply vì tự tin. Thy apply vì đã kiệt sức với 9-5 và không còn gì để mất.</p>
+
+          <hr class="founder-divider">
+
+          <p>Thy bắt đầu từ những việc rất nhỏ. Edit video. Thêm subtitle. Hỗ trợ nội dung. Rồi từ từ hiểu cách founder vận hành business. Từ từ biết mình có thể giúp họ ở đâu.</p>
+          <p>Sau 3 tháng, Thy <span class="hl">thay thế hoàn toàn thu nhập 9-5</span>. Vài năm sau, Thy nhận dự án trị giá <strong>10.000 USD</strong> từ founder khác. Và xây <strong>ILYS CO.</strong>, công ty VA riêng của Thy.</p>
+
+          <hr class="founder-divider">
+
+          <p>Nhưng Thy mất <span class="hl">4 năm đi một mình</span> để đến được chỗ đó. Không mentor. Không cộng đồng. Mỗi lần vấp ngã phải tự đứng dậy. Mỗi câu hỏi phải tự tìm câu trả lời.</p>
+          <p>VASK ra đời để bạn không cần đi 4 năm như Thy. 3 buổi khởi động này là <span class="hl">những điều Thy ước có ai đó nói với mình ngày 0</span>.</p>
+
+          <p class="founder-signature">Much Love, Thy.</p>
+        </div>
+      </div>
+
+      <div class="founder-photo-sticky">
+        <figure>
+          <div class="founder-photo-frame">
+            <img src="assets/thy-portrait.png" alt="Minh Thy" loading="lazy">
+          </div>
+          <figcaption class="founder-photo-cap">Thy . Founder ILYS CO.</figcaption>
+        </figure>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 13. TESTIMONIALS -->
+<section class="section" id="testimonials">
+  <div class="container">
+    <div class="reading">
+      <p class="eyebrow">HỌC VIÊN VASK NÓI</p>
+      <h2>Đây là điều học viên VASK <em class="em-gold">đã nhắn cho Thy.</em></h2>
+      <p class="body-l" style="margin-top:var(--space-3);color:var(--ink-soft);">Hàng chục phụ nữ văn phòng đã đi qua VASK. Dưới đây là một vài lời nhắn thật, chụp lại nguyên văn từ tin nhắn của họ gửi cho Thy.</p>
+    </div>
+    <div class="testimonial-grid tall">
+      <div class="testimonial-card">
+        <img src="assets/testimonial-01.png" alt="Lời nhắn từ học viên VASK" loading="lazy">
+      </div>
+      <div class="testimonial-card">
+        <img src="assets/testimonial-02.png" alt="Lời nhắn từ học viên VASK" loading="lazy">
+      </div>
+      <div class="testimonial-card">
+        <img src="assets/testimonial-03.png" alt="Lời nhắn từ học viên VASK" loading="lazy">
+      </div>
+      <div class="testimonial-card">
+        <img src="assets/testimonial-04.png" alt="Lời nhắn từ học viên VASK" loading="lazy">
+      </div>
+      <div class="testimonial-card">
+        <img src="assets/testimonial-05.png" alt="Lời nhắn từ học viên VASK" loading="lazy">
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 14. PRICING: vertical value stack + price + countdown -->
+<section class="section pricing-section" id="dang-ky">
+  <div class="container">
+    <div class="reading" style="margin-bottom:var(--space-5);text-align:center;">
+      <p class="eyebrow" style="text-align:center;display:block;">ĐĂNG KÝ VASK</p>
+      <h2>Hôm nay 333.000đ.<br><em class="em-gold">Tri ân 24 giờ dành riêng cho follower @thy.grows.</em></h2>
+      <p class="body-l" style="margin-top:var(--space-3);color:var(--ink-soft);max-width:680px;margin-left:auto;margin-right:auto;">Đây là trang đăng ký riêng cho follower nhận được link qua DM. Trong 24 giờ kể từ lần đầu bạn mở trang này, VASK ở mức 333.000đ. Sau đó giá quay về 4.500.000đ.</p>
+      <p class="body-l" style="margin-top:var(--space-3);color:var(--ink-soft);max-width:680px;margin-left:auto;margin-right:auto;">Đây là 8 thứ bạn nhận. Mỗi thứ có giá trị riêng. Cộng lại bên dưới.</p>
+    </div>
+
+    <!-- VERTICAL VALUE STACK -->
+    <div class="vs-vertical" style="max-width:880px;margin-left:auto;margin-right:auto;">
+      <div class="vs-row">
+        <div class="vs-num">01</div>
+        <div class="vs-body">
+          <span class="vs-label">Record</span>
+          <span class="vs-name">Buổi 1 . DEFINING</span>
+          <span class="vs-desc">Xác định chuyên môn trợ lý từ xa từ kỹ năng văn phòng. Đóng gói thành dịch vụ cụ thể.</span>
+        </div>
+        <div class="vs-price-tag">500.000đ</div>
+      </div>
+      <div class="vs-row">
+        <div class="vs-num">02</div>
+        <div class="vs-body">
+          <span class="vs-label">Record</span>
+          <span class="vs-name">Buổi 2 . BECOMING</span>
+          <span class="vs-desc">Xây kế hoạch tiếp cận khách hàng tiềm năng và có khách đầu tiên trong 30 ngày.</span>
+        </div>
+        <div class="vs-price-tag">500.000đ</div>
+      </div>
+      <div class="vs-row">
+        <div class="vs-num">03</div>
+        <div class="vs-body">
+          <span class="vs-label">Live trực tiếp với Thy</span>
+          <span class="vs-name">Buổi 3 . AI BONUS</span>
+          <span class="vs-desc">Live trực tiếp với Thy. Cập nhật cách ứng dụng AI vào lộ trình làm việc và tiếp cận khách hàng tiềm năng.</span>
+        </div>
+        <div class="vs-price-tag">1.500.000đ</div>
+      </div>
+      <div class="vs-row">
+        <div class="vs-num">04</div>
+        <div class="vs-body">
+          <span class="vs-label">Cộng đồng</span>
+          <span class="vs-name">Nhóm kín học viên</span>
+          <span class="vs-desc">Không gian học viên kết nối, hỏi đáp và nhận phản hồi trong suốt quá trình học.</span>
+        </div>
+        <div class="vs-price-tag">500.000đ</div>
+      </div>
+      <div class="vs-row">
+        <div class="vs-num">05</div>
+        <div class="vs-body">
+          <span class="vs-label">Voice notes</span>
+          <span class="vs-name">Voice training từ Thy</span>
+          <span class="vs-desc">Bạn nhận voice notes hướng dẫn trực tiếp từ Thy trong suốt chương trình.</span>
+        </div>
+        <div class="vs-price-tag">500.000đ</div>
+      </div>
+      <div class="vs-row">
+        <div class="vs-num">06</div>
+        <div class="vs-body">
+          <span class="vs-label">Tài liệu</span>
+          <span class="vs-name">Workbook</span>
+          <span class="vs-desc">Bộ tài liệu hướng dẫn với câu hỏi định hướng cho từng buổi học. Bạn làm tới đâu, biết mình đang ở đâu tới đó.</span>
+        </div>
+        <div class="vs-price-tag">300.000đ</div>
+      </div>
+      <div class="vs-row">
+        <div class="vs-num">07</div>
+        <div class="vs-body">
+          <span class="vs-label">Template</span>
+          <span class="vs-name">Bản kế hoạch thực thi</span>
+          <span class="vs-desc">Template kế hoạch thực thi dịch vụ trợ lý từ xa cho khách hàng. Bạn không cần dựng từ đầu, chỉ điền vào.</span>
+        </div>
+        <div class="vs-price-tag">300.000đ</div>
+      </div>
+      <div class="vs-row">
+        <div class="vs-num">08</div>
+        <div class="vs-body">
+          <span class="vs-label">Bot Telegram</span>
+          <span class="vs-name">Bot tổng hợp kiến thức cuối ngày</span>
+          <span class="vs-desc">Bot tổng hợp kiến thức cuối ngày khi bạn lướt mạng xã hội. Bạn không bỏ sót, không phải mở app ngày hôm sau để tìm lại.</span>
+        </div>
+        <div class="vs-price-tag">400.000đ</div>
+      </div>
+
+      <!-- TỔNG GIÁ TRỊ row inside table -->
+      <div class="vs-row vs-row-total">
+        <div class="vs-num">∑</div>
+        <div class="vs-body">
+          <span class="vs-label">Tổng cộng</span>
+          <span class="vs-name">Tổng giá trị 8 thứ trên</span>
+          <span class="vs-desc">Đây là giá trị thực của trọn bộ VASK khi mua riêng từng phần.</span>
+        </div>
+        <div class="vs-price-tag vs-price-strike">4.500.000đ</div>
+      </div>
+    </div>
+
+    <!-- PAY TODAY ANCHOR -->
+    <div class="price-anchor reveal" style="max-width:720px;margin:var(--space-6) auto 0;">
+      <p class="pay-today-label">Bạn đầu tư hôm nay</p>
+      <span class="new-price">333.000đ</span>
+      <span class="save-badge">✓ Tiết kiệm 4.167.000đ</span>
+
+      <p class="cd-eyebrow" style="margin-top:var(--space-4);">Ưu đãi 24 giờ dành riêng cho follower @thy.grows</p>
+
+      <!-- COUNTDOWN BELOW PRICE -->
+      <div class="countdown-block reveal" style="margin-top:var(--space-2);">
+        <div class="countdown" id="countdown" aria-label="Đếm ngược ưu đãi 24 giờ">
+          <div class="cd-box"><span class="cd-n" id="cd-days">00</span><span class="cd-l">Ngày</span></div>
+          <div class="cd-box"><span class="cd-n" id="cd-hours">23</span><span class="cd-l">Giờ</span></div>
+          <div class="cd-box"><span class="cd-n" id="cd-mins">59</span><span class="cd-l">Phút</span></div>
+          <div class="cd-box"><span class="cd-n" id="cd-secs">59</span><span class="cd-l">Giây</span></div>
+        </div>
+        <p class="countdown-caption">Khi countdown về 0, giá quay lại 4.500.000đ.</p>
+      </div>
+    </div>
+
+    <!-- BANK TRANSFER + QR + INBOX CTA -->
+    <div class="bank-block reveal" style="max-width:880px;margin:var(--space-7) auto 0;background:var(--cream);border:1px solid var(--cream-deep);border-radius:4px;padding:var(--space-6);">
+      <p class="eyebrow" style="display:block;text-align:center;color:var(--blue);">2 BƯỚC ĐĂNG KÝ VASK</p>
+      <h3 style="font-family:var(--font-headline);font-size:clamp(24px,2.8vw,32px);font-weight:600;text-align:center;color:var(--ink);margin:var(--space-2) 0 var(--space-5);line-height:1.3;">Chuyển khoản. Sau đó nhắn @thy.grows.<br><em class="em-gold">Vào group trong 24 giờ.</em></h3>
+
+      <div class="bank-grid" style="display:grid;grid-template-columns:240px 1fr;gap:var(--space-5);align-items:start;margin-bottom:var(--space-5);">
+        <div class="qr-wrap" style="border-radius:4px;overflow:hidden;background:#fff;">
+          <img src="assets/qr-thy.jpg" alt="Mã QR chuyển khoản 333.000đ cho Minh Thy" loading="lazy" style="width:100%;height:auto;display:block;">
+        </div>
+        <div class="bank-details">
+          <p class="eyebrow" style="display:block;color:var(--blue);">BƯỚC 1 . CHUYỂN KHOẢN 333.000đ</p>
+          <ul style="list-style:none;margin-top:var(--space-3);">
+            <li style="padding:10px 0;border-bottom:1px dashed var(--cream-deep);display:flex;flex-direction:column;gap:2px;">
+              <span style="font-family:var(--font-mono);font-size:12px;color:var(--ink-soft);letter-spacing:.05em;text-transform:uppercase;">Ngân hàng</span>
+              <span style="font-size:17px;font-weight:600;color:var(--ink);">TPBank</span>
+            </li>
+            <li style="padding:10px 0;border-bottom:1px dashed var(--cream-deep);display:flex;flex-direction:column;gap:2px;">
+              <span style="font-family:var(--font-mono);font-size:12px;color:var(--ink-soft);letter-spacing:.05em;text-transform:uppercase;">Số tài khoản</span>
+              <span style="font-family:var(--font-mono);font-size:18px;font-weight:600;color:var(--blue);">03869884101</span>
+            </li>
+            <li style="padding:10px 0;border-bottom:1px dashed var(--cream-deep);display:flex;flex-direction:column;gap:2px;">
+              <span style="font-family:var(--font-mono);font-size:12px;color:var(--ink-soft);letter-spacing:.05em;text-transform:uppercase;">Chủ tài khoản</span>
+              <span style="font-size:17px;font-weight:600;color:var(--ink);">NGUYỄN TRẦN MINH THY</span>
+            </li>
+            <li style="padding:10px 0;display:flex;flex-direction:column;gap:2px;">
+              <span style="font-family:var(--font-mono);font-size:12px;color:var(--ink-soft);letter-spacing:.05em;text-transform:uppercase;">Nội dung chuyển khoản</span>
+              <span style="font-size:17px;color:var(--ink);">Số điện thoại . Họ tên của bạn</span>
+            </li>
+          </ul>
+        </div>
+      </div>
+
+      <div style="border-top:2px solid var(--cream-deep);padding-top:var(--space-5);text-align:center;">
+        <p class="eyebrow" style="display:block;color:var(--blue);">BƯỚC 2 . NHẮN @THY.GROWS</p>
+        <p class="body-l" style="margin-top:var(--space-2);color:var(--ink);max-width:560px;margin-left:auto;margin-right:auto;">Sau khi chuyển khoản, chụp màn hình bill và nhắn riêng cho <b>@thy.grows</b> trên Instagram. Team sẽ xác nhận và đưa bạn vào nhóm kín học viên trong vòng 24 giờ làm việc.</p>
+        <div style="margin-top:var(--space-4);">
+          <a href="https://instagram.com/thy.grows" class="btn-primary" target="_blank" rel="noopener" style="font-size:17px;padding:18px 36px;">Nhắn @thy.grows trên Instagram</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 15. TWO CHOICES -->
+<section class="section" id="choices">
+  <div class="container reading">
+    <p class="eyebrow">HAI LỰA CHỌN</p>
+    <h2>Hôm nay bạn đứng ở đây.<br><em class="em-gold">Có hai con đường phía trước.</em></h2>
+
+    <div class="choices-grid">
+      <div class="choice-card">
+        <div class="ch-num">Lựa chọn 01</div>
+        <div class="ch-title">Đóng tab này</div>
+        <div class="ch-body">Quay lại 9-5 ngày mai. Vẫn cảm giác mong manh cuối tháng. Vẫn tự hỏi nếu mai có biến cố mình còn lại gì. Có thể trong 1 năm tới, bạn sẽ đọc một bài giống như bài này, và lại cân nhắc.</div>
+      </div>
+      <div class="choice-card chosen">
+        <div class="ch-num">Lựa chọn 02</div>
+        <div class="ch-title">Bắt đầu xây cái thứ 2</div>
+        <div class="ch-body">Dùng 9-5 hiện tại làm nền móng. Bỏ ra 2 đến 3 tiếng mỗi ngày trong 30 ngày. Đi qua 3 buổi VASK. Có khách hàng đầu tiên. Biết chính xác chuyên môn trợ lý từ xa của mình là gì.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 16. FAQ -->
+<section class="section" id="faq" style="background:var(--cream-deep);">
+  <div class="container reading">
+    <p class="eyebrow">CÂU HỎI THƯỜNG GẶP</p>
+    <h2>Có thể bạn còn những thắc mắc.</h2>
+    <div class="faq-list">
+      <details>
+        <summary>Mình chưa nghe đến nghề trợ lý từ xa bao giờ. VASK có dành cho mình không?</summary>
+        <p>Có. VASK được thiết kế cho người chưa biết VA là gì. Buổi 1 mở ra từ đầu: trợ lý từ xa là ai, làm gì, vì sao founder cần và sẵn sàng trả tiền. Bạn không cần biết trước.</p>
+      </details>
+      <details>
+        <summary>Mình vẫn đang đi làm 9-5. Có học và làm được song song không?</summary>
+        <p>Có. VASK xây dựng quanh giả định bạn vẫn giữ 9-5. Buổi 2 dạy cụ thể cách lên kế hoạch 1 ngày VA song song giờ hành chính. 2 đến 3 tiếng mỗi ngày. Không ảnh hưởng công việc chính.</p>
+      </details>
+      <details>
+        <summary>Mình không giỏi tiếng Anh. Làm VA được không?</summary>
+        <p>Được. VASK hướng dẫn cách tiếp cận founder Việt, không cần Upwork hay Fiverr. Có rất nhiều founder người Việt đang cần trợ lý làm việc bằng tiếng Việt. Đó là tệp khách hàng đầu tiên VASK giúp bạn tìm.</p>
+      </details>
+      <details>
+        <summary>Kỹ năng của mình rất bình thường. Ai sẽ trả tiền cho mình?</summary>
+        <p>Đây là câu hỏi đến từ cách bạn đang nhìn kỹ năng của mình, không phải từ giá trị thực của nó.</p>
+        <p>Quản lý email, sắp xếp lịch, chăm sóc khách hàng, xử lý công việc đơn giản: là những việc founder của một business nhỏ ghét làm nhất và sẵn sàng trả 2 đến 3 triệu mỗi tháng để có người làm.</p>
+        <p>Buổi 1 của VASK giúp bạn nhìn lại chính những kỹ năng bạn đang cho là "bình thường" và đóng gói chúng thành chuyên môn cụ thể có thể bán được.</p>
+      </details>
+      <details>
+        <summary>Bao lâu thì mình có khách đầu tiên?</summary>
+        <p>VASK hướng đến khách hàng đầu tiên trong 30 ngày nếu bạn làm đúng phương pháp. Đây không phải lời hứa cứng. Đây là khung thời gian thực Thy đã đi qua và đã đào tạo hàng chục học viên đi qua.</p>
+        <p>Bạn cần dành 2 đến 3 tiếng mỗi ngày để làm bài tập và tiếp cận khách. Không có cách bỏ qua bước đó.</p>
+      </details>
+      <details>
+        <summary>Buổi 3 live khi nào? Mình bận tối hôm đó thì sao?</summary>
+        <p>Buổi 3 là buổi live trực tiếp với Thy. Lịch sẽ được thông báo riêng cho người đã đăng ký trước 1 tuần.</p>
+        <p>Nếu bạn bận, buổi live có record. Bạn xem lại sau, đặt câu hỏi trong nhóm kín học viên.</p>
+      </details>
+      <details>
+        <summary>VASK khác gì với khóa VA khác trên thị trường?</summary>
+        <p>Hai điểm khác cụ thể.</p>
+        <p>Một: VASK thiết kế cho người vẫn giữ 9-5. Không bắt bạn bỏ việc. Không đẩy bạn vào Upwork. Đi từ kỹ năng văn phòng bạn đã có.</p>
+        <p>Hai: Buổi 3 luôn live, cập nhật AI tại thời điểm chương trình diễn ra. Vì AI thay đổi mỗi tháng, một khóa record từ năm ngoái không còn dùng được cho năm nay.</p>
+      </details>
+      <details>
+        <summary>Sau VASK mình có thể học tiếp gì không?</summary>
+        <p>VASK là buổi khởi động. Sau VASK, nếu bạn muốn đi sâu hơn vào nghề VA, có lộ trình tiếp theo. Bạn quyết định sau khi đi qua 3 buổi VASK và biết mình có muốn đi tiếp không.</p>
+      </details>
+    </div>
+  </div>
+</section>
+
+<!-- 17. CLOSING CTA -->
+<section class="closing-section section">
+  <div class="container" style="max-width:680px;margin:0 auto;text-align:center;">
+    <p class="eyebrow" style="display:block;text-align:center;">LỜI CUỐI</p>
+    <h2>Bạn không cần đi 4 năm <em class="em-gold">như Thy.</em></h2>
+
+    <div style="text-align:left;margin-top:var(--space-5);">
+      <p class="body-l" style="font-style:italic;margin-bottom:var(--space-4);">Thy viết bài này vì Thy biết cảm giác đó. Ngồi trước màn hình. Biết mình cần thay đổi điều gì đó. Nhưng không biết bắt đầu từ đâu. Và sợ rằng <span class="hl">nếu không làm gì bây giờ, một năm nữa mình vẫn ở đúng chỗ này</span>.</p>
+      <p class="body-l" style="font-style:italic;margin-bottom:var(--space-4);">Bạn không cần bỏ 9-5 để có tự do. Bạn cần xây cái thứ 2 trong lúc vẫn còn cái thứ 1 làm điểm tựa. Và cái thứ 2 đó là <span class="hl">trợ lý từ xa</span>.</p>
+      <p class="body-l" style="font-style:italic;">3 buổi khởi động. <span class="hl">333.000đ.</span> Một quyết định nhỏ hôm nay. Một cánh cửa khác mở ra trong 30 ngày.</p>
+    </div>
+
+    <div style="margin-top:var(--space-6);">
+      <a href="#dang-ky" class="btn-primary" style="font-size:19px;padding:22px 48px;">Đăng ký VASK . 333.000đ</a>
+    </div>
+
+    <p class="founder-signature" style="margin-top:var(--space-5);">Much Love, Thy.</p>
+
+    <hr class="footer-divider">
+    <div class="footer-row" style="justify-content:space-between;opacity:.6;font-size:14px;">
+      <span class="footer-copy">© 2026 thy.grows . ILYS CO.</span>
+      <span class="footer-copy">@thy.grows . VASK</span>
+    </div>
+  </div>
+</section>
+
+<script>
+
+// ── SCROLL REVEAL ──────────────────────────────────────────
+const revealObs = new IntersectionObserver(
+  entries => entries.forEach(e => {
+    if(e.isIntersecting){ e.target.classList.add('visible'); revealObs.unobserve(e.target); }
+  }),
+  {threshold:0.08}
+);
+document.querySelectorAll('.reveal').forEach(el => revealObs.observe(el));
+
+// ── STICKY CTA BAR ─────────────────────────────────────────
+const stickyBar = document.getElementById('stickyBar');
+const hero = document.querySelector('.hero');
+if(stickyBar && hero){
+  const showObs = new IntersectionObserver(
+    ([entry]) => stickyBar.classList.toggle('show', !entry.isIntersecting),
+    {threshold:0}
+  );
+  showObs.observe(hero);
+  const pricing = document.getElementById('dang-ky');
+  if(pricing){
+    const hideObs = new IntersectionObserver(
+      ([entry]) => { if(entry.isIntersecting) stickyBar.classList.remove('show'); else if(!(hero.getBoundingClientRect().bottom > 0)) stickyBar.classList.add('show'); },
+      {threshold:0.3}
+    );
+    hideObs.observe(pricing);
+  }
+}
+
+// ── COUNTDOWN 24h (localStorage per-user) ──────────────────
+(function(){
+  const KEY = 'vask_offer_started_at_v5';
+  const DURATION_MS = 24 * 60 * 60 * 1000;
+  let startedAt = parseInt(localStorage.getItem(KEY) || '0', 10);
+  if(!startedAt){
+    startedAt = Date.now();
+    localStorage.setItem(KEY, String(startedAt));
+  }
+  const endsAt = startedAt + DURATION_MS;
+  const $d = document.getElementById('cd-days');
+  const $h = document.getElementById('cd-hours');
+  const $m = document.getElementById('cd-mins');
+  const $s = document.getElementById('cd-secs');
+  function pad(n){return String(n).padStart(2,'0');}
+  function tick(){
+    const remain = Math.max(0, endsAt - Date.now());
+    const d = Math.floor(remain / 86400000);
+    const h = Math.floor((remain % 86400000) / 3600000);
+    const m = Math.floor((remain % 3600000) / 60000);
+    const s = Math.floor((remain % 60000) / 1000);
+    if($d) $d.textContent = pad(d);
+    if($h) $h.textContent = pad(h);
+    if($m) $m.textContent = pad(m);
+    if($s) $s.textContent = pad(s);
+  }
+  tick();
+  setInterval(tick, 1000);
+})();
+
+</script>
+</body>
+</html>
