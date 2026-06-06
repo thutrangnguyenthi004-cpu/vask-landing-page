@@ -110,11 +110,10 @@ nav{position:sticky;top:0;z-index:200;height:72px;background:rgba(248,241,233,.9
 /* ── VA REVEAL ───────────────────────────────────────────── */
 .va-reveal-section{background:var(--cream);position:relative;}
 .va-reveal-section::before{content:'';position:absolute;top:0;left:0;right:0;height:4px;background:linear-gradient(90deg,var(--gold) 0%,var(--blue) 100%);}
-.va-grid{display:grid;grid-template-columns:1.3fr 1fr;gap:var(--space-6);align-items:center;margin-top:var(--space-5);}
+.va-grid{display:grid;grid-template-columns:1.3fr 1fr;gap:var(--space-6);align-items:start;margin-top:var(--space-5);}
 .va-text p{margin-bottom:var(--space-3);font-size:17px;line-height:1.75;}
-.va-image-wrap{aspect-ratio:1;border-radius:8px;overflow:hidden;position:relative;background:var(--cream-deep);display:flex;align-items:center;justify-content:center;box-shadow:0 8px 24px rgba(42,38,32,.08);}
-.va-image-wrap img{width:100%;height:100%;object-fit:cover;display:block;position:relative;z-index:1;}
-.va-image-wrap::before{content:'Ảnh Thy làm việc từ xa';position:absolute;font-family:var(--font-mono);font-size:13px;letter-spacing:.1em;color:var(--blue);text-transform:uppercase;text-align:center;padding:0 16px;z-index:0;}
+.va-image-wrap{aspect-ratio:3/4;border-radius:8px;overflow:hidden;position:relative;background:var(--cream-deep);display:flex;align-items:center;justify-content:center;box-shadow:0 8px 24px rgba(42,38,32,.08);}
+.va-image-wrap img{width:100%;height:100%;object-fit:cover;object-position:center 70%;display:block;position:relative;z-index:1;}
 .va-stats-row{display:grid;grid-template-columns:repeat(3,1fr);gap:2px;margin-top:var(--space-5);background:var(--cream-deep);border:1px solid var(--cream-deep);}
 .va-stats-row .va-stat{background:var(--cream);padding:var(--space-4) var(--space-3);text-align:center;}
 .va-stats-row .va-stat-n{font-family:var(--font-headline);font-size:clamp(22px,2.4vw,28px);font-weight:600;color:var(--blue);line-height:1.15;margin-bottom:6px;display:block;}
@@ -414,7 +413,7 @@ details p:last-child{margin-bottom:0;}
         <p style="font-style:italic;color:var(--ink-soft);"><strong style="color:var(--ink);">KHÔNG phải</strong> chatbot AI. Trợ lý từ xa là người thật, làm việc thật, cho founder thật.</p>
       </div>
       <div class="va-image-wrap">
-        <img src="assets/thy-fuji.png" alt="Thy làm việc từ xa, sống tự do hơn" loading="lazy">
+        <img src="assets/thy-va.jpg" alt="Minh Thy" loading="lazy">
       </div>
     </div>
 
