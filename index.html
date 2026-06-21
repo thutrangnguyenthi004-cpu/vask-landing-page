@@ -52,9 +52,9 @@ h3{font-size:clamp(20px,2.2vw,26px);font-weight:600;line-height:1.25;}
 /* ── LAYOUT ─────────────────────────────────────────────── */
 .container{max-width:1200px;margin:0 auto;padding:0 var(--space-4);}
 .reading{max-width:720px;margin:0 auto;}
-.section{padding:var(--space-8) 0;}
+.section{padding:var(--space-7) 0;}
 .section-accent{display:block;width:40px;height:2px;background:var(--gold);margin-bottom:var(--space-3);}
-@media(max-width:768px){.section{padding:var(--space-7) 0;}.container{padding:0 var(--space-3);}}
+@media(max-width:768px){.section{padding:var(--space-6) 0;}.container{padding:0 var(--space-3);}}
 
 /* ── BUTTONS ─────────────────────────────────────────────── */
 .btn-primary{display:inline-block;background:var(--blue);color:var(--cream);font-family:var(--font-body);font-weight:500;font-size:17px;padding:18px 36px;border:none;border-radius:2px;cursor:pointer;transition:background .2s,transform .15s,box-shadow .15s;text-align:center;}
@@ -78,7 +78,7 @@ nav{position:sticky;top:0;z-index:200;height:72px;background:rgba(248,241,233,.9
 .btn-nav:hover{background:var(--blue-deep);}
 
 /* ── HERO ────────────────────────────────────────────────── */
-.hero{padding:var(--space-9) 0 var(--space-8);}
+.hero{padding:var(--space-7) 0 var(--space-6);}
 .hero-eyebrow{margin-bottom:var(--space-3);}
 .hero-h1{margin-bottom:var(--space-3);}
 .hero-sub{color:var(--ink-soft);margin-bottom:var(--space-5);}
@@ -110,7 +110,7 @@ nav{position:sticky;top:0;z-index:200;height:72px;background:rgba(248,241,233,.9
 /* ── VA REVEAL ───────────────────────────────────────────── */
 .va-reveal-section{background:var(--cream);position:relative;}
 .va-reveal-section::before{content:'';position:absolute;top:0;left:0;right:0;height:4px;background:linear-gradient(90deg,var(--gold) 0%,var(--blue) 100%);}
-.va-grid{display:grid;grid-template-columns:1.3fr 1fr;gap:var(--space-6);align-items:start;margin-top:var(--space-5);}
+.va-grid{display:grid;grid-template-columns:1.3fr 1fr;gap:var(--space-6);align-items:center;margin-top:var(--space-5);}
 .va-text p{margin-bottom:var(--space-3);font-size:17px;line-height:1.75;}
 .va-image-wrap{aspect-ratio:3/4;border-radius:8px;overflow:hidden;position:relative;background:var(--cream-deep);display:flex;align-items:center;justify-content:center;box-shadow:0 8px 24px rgba(42,38,32,.08);}
 .va-image-wrap img{width:100%;height:100%;object-fit:cover;object-position:center 70%;display:block;position:relative;z-index:1;}
@@ -277,7 +277,7 @@ details p:last-child{margin-bottom:0;}
 <div class="sticky-bar" id="stickyBar">
   <div class="sticky-bar-text">
     <strong>VASK Virtual Assistant Starter Kit</strong>
-    333.000đ . 3 buổi khởi động
+    444.000đ . 3 buổi khởi động
   </div>
   <a href="#dang-ky" class="btn-primary">Đăng ký VASK</a>
 </div>
@@ -286,7 +286,7 @@ details p:last-child{margin-bottom:0;}
 <nav>
   <div class="nav-inner">
     <span class="nav-logo">VASK <small>. @thy.grows</small></span>
-    <a href="#dang-ky" class="btn-nav">Đăng ký 333.000đ</a>
+    <a href="#dang-ky" class="btn-nav">Đăng ký 444.000đ</a>
   </div>
 </nav>
 
@@ -296,17 +296,9 @@ details p:last-child{margin-bottom:0;}
     <div class="reading" style="max-width:860px;text-align:center;margin:0 auto;">
       <p class="eyebrow hero-eyebrow" style="display:block;">VASK | VIRTUAL ASSISTANT STARTER KIT</p>
       <h1 class="display hero-h1">Cách kiếm thêm <em class="em-gold">2 đến 3 triệu mỗi tháng</em>, từ chính kỹ năng văn phòng bạn đã làm hàng ngày.</h1>
-      <p class="body-l hero-sub" style="max-width:720px;margin-left:auto;margin-right:auto;">2 đến 3 tiếng mỗi ngày. Không cần bỏ 9-5. Không học kỹ năng mới. Không cần tiếng Anh.</p>
-      <p class="body-l hero-sub" style="margin-top:calc(var(--space-2) * -1);max-width:720px;margin-left:auto;margin-right:auto;">Founder sẵn sàng trả tiền cho việc bạn đang làm miễn phí trong văn phòng. <span class="hl">VASK</span> là 3 buổi giúp bạn biết kỹ năng nào, đóng gói ra sao, và có khách đầu tiên trong 30 ngày.</p>
-      <div class="hero-btns" style="justify-content:center;">
-        <a href="#dang-ky" class="btn-primary">Đăng ký VASK</a>
-        <a href="#noi-dung" class="btn-secondary">Xem 3 buổi học</a>
-      </div>
-      <div class="stats-row reveal" style="max-width:720px;margin:var(--space-5) auto 0;">
-        <div class="stat-item"><span class="stat-n">2 đến 3tr</span><span class="stat-l">1 hợp đồng VA<br>mỗi tháng, lặp lại</span></div>
-        <div class="stat-item"><span class="stat-n">2 đến 3 tiếng</span><span class="stat-l">Mỗi ngày, song song<br>không động vào 9-5</span></div>
-        <div class="stat-item"><span class="stat-n">30 ngày</span><span class="stat-l">Khung đến khách hàng<br>đầu tiên</span></div>
-      </div>
+      <p class="body-l hero-sub" style="max-width:720px;margin-left:auto;margin-right:auto;margin-bottom:var(--space-5);">2 đến 3 tiếng mỗi ngày. Không cần bỏ 9-5. Không học kỹ năng mới. Không cần tiếng Anh.</p>
+      <span style="display:block;width:60px;height:2px;background:var(--gold);margin:0 auto var(--space-3);"></span>
+      <p style="font-family:var(--font-headline);font-style:italic;font-size:clamp(19px,2.1vw,24px);color:var(--ink-soft);line-height:1.4;">Trợ lý từ xa, song song giờ hành chính.</p>
     </div>
   </div>
 </section>
@@ -314,13 +306,13 @@ details p:last-child{margin-bottom:0;}
 <!-- 3. PAIN: NAME THE ADVICE -->
 <section class="section" id="pain">
   <div class="container">
-    <div class="reading">
-      <span class="section-accent"></span>
-      <p class="eyebrow">BẠN ĐÃ NGHE CÂU NÀY</p>
-      <h2>"Muốn tự do tài chính? <em class="em-gold">Bỏ 9-5 đi.</em>"</h2>
-      <p class="body-l" style="margin-top:var(--space-3);color:var(--ink-soft);">100 lần. Trên Instagram, LinkedIn, podcast, reel của những người sáng dậy không cần báo thức, đi cafe giữa tuần như thể cuối tuần.</p>
+    <div class="reading" style="text-align:center;">
+      <p class="eyebrow" style="margin-bottom:var(--space-3);">BẠN ĐÃ NGHE CÂU NÀY</p>
+      <span aria-hidden="true" style="display:block;font-family:var(--font-headline);font-size:clamp(72px,9vw,120px);line-height:.6;color:var(--gold);opacity:.35;margin-bottom:-10px;">"</span>
+      <h2 class="display" style="font-size:clamp(38px,5vw,58px);line-height:1.15;">Muốn tự do tài chính?<br><em class="em-gold">Bỏ 9-5 đi.</em></h2>
+      <p class="body-l" style="margin-top:var(--space-4);color:var(--ink-soft);">100 lần. Trên Instagram, LinkedIn, podcast, reel của những người sáng dậy không cần báo thức, đi cafe giữa tuần như thể cuối tuần.</p>
       <p class="body-l" style="margin-top:var(--space-3);">Họ bảo bạn: <span class="hl">nghỉ việc đi</span>. Và bạn đã thật sự cân nhắc.</p>
-      <p class="body-l" style="margin-top:var(--space-4);font-style:italic;color:var(--ink);">Nhưng trong lòng, bạn vẫn thầm nghi ngờ câu khuyên ấy có gì đó không ổn. <strong style="color:var(--blue-deep);">Bạn đã đúng khi nghi ngờ.</strong></p>
+      <p class="body-l" style="margin-top:var(--space-4);font-style:italic;color:var(--ink);max-width:620px;margin-left:auto;margin-right:auto;">Nhưng trong lòng, bạn vẫn thầm nghi ngờ câu khuyên ấy có gì đó không ổn. <strong style="color:var(--blue-deep);">Bạn đã đúng khi nghi ngờ.</strong></p>
     </div>
   </div>
 </section>
@@ -360,56 +352,33 @@ details p:last-child{margin-bottom:0;}
   </div>
 </section>
 
-<!-- 6. FLIP: XÂY CÁI THỨ 2 -->
+<!-- 6. FLIP: XÂY CÁI THỨ 2 (PIVOT - treat as mini-hero) -->
 <section class="section" id="cai-thu-2" style="background:var(--cream-deep);">
   <div class="container">
-    <div class="reading">
+    <div class="reading" style="text-align:center;max-width:820px;">
+      <span style="display:block;width:60px;height:2px;background:var(--gold);margin:0 auto var(--space-3);"></span>
       <p class="eyebrow">CÁCH PHỤ NỮ THÔNG MINH ĐI</p>
-      <h2>Bạn không cần bỏ việc.<br><em class="em-gold">Bạn cần xây cái thứ 2</em> trong lúc vẫn còn cái thứ 1 làm điểm tựa.</h2>
-      <p class="body-l" style="margin-top:var(--space-3);color:var(--ink-soft);">9-5 không phải kẻ thù của bạn. 9-5 là <span class="hl">nền móng nuôi bạn sống</span> trong lúc bạn xây phiên bản tiếp theo của chính mình. Tiền thuê nhà vẫn trả đúng hạn. Bữa ăn vẫn đầy.</p>
-      <p class="body-l" style="margin-top:var(--space-4);font-style:italic;color:var(--ink);">Vậy cái thứ 2 đó là gì?</p>
+      <h2 class="display" style="font-size:clamp(40px,5.4vw,64px);margin-bottom:var(--space-4);line-height:1.1;">Bạn không cần bỏ việc.<br><em class="em-gold">Bạn cần xây cái thứ 2.</em></h2>
+      <p class="body-l" style="margin-top:var(--space-4);color:var(--ink-soft);max-width:680px;margin-left:auto;margin-right:auto;">9-5 không phải kẻ thù của bạn. 9-5 là <span class="hl">nền móng nuôi bạn sống</span> trong lúc bạn xây phiên bản tiếp theo của chính mình. Tiền thuê nhà vẫn trả đúng hạn. Bữa ăn vẫn đầy.</p>
+      <p class="bridge-hook" style="margin-top:var(--space-6);">Vậy cái thứ 2 đó là gì?</p>
     </div>
   </div>
 </section>
 
-<!-- 7. BRIDGE TO VA REVEAL -->
-<section class="section bridge-section" id="cai-thu-2-la-gi">
-  <div class="container">
-    <div class="reading">
-      <p class="eyebrow">TẠI SAO LẠI LÀ CÁI THỨ 2 ĐÓ</p>
-      <h2>Phần lớn lựa chọn mà người ta hay gợi ý<br><em class="em-gold">đều bắt bạn học lại từ đầu.</em></h2>
-
-      <ul class="ba-list" style="margin-top:var(--space-5);">
-        <li><b style="color:var(--ink);">Kinh doanh online, affiliate, kiếm tiền online</b>. Bạn phải học chạy quảng cáo, kéo lưu lượng truy cập, tối ưu chuyển đổi. 6 đến 12 tháng học. Tỷ lệ thành công thấp. Phần lớn bỏ giữa chừng.</li>
-        <li><b style="color:var(--ink);">Bán hàng dropshipping, nhập hàng về bán</b>. Bạn phải học vận hành chuỗi cung ứng, chăm sóc đơn hàng, đổi trả, quảng cáo. Cần một số vốn ban đầu để nhập hàng. Rủi ro hàng tồn.</li>
-        <li><b style="color:var(--ink);">Freelance trên các sàn quốc tế</b>. Bạn cạnh tranh với người làm 4 đến 5 đô một giờ. Người Việt mới vào, 0 đánh giá, gần như không có cửa thắng những hồ sơ trong tháng đầu.</li>
-      </ul>
-
-      <p class="body-l" style="margin-top:var(--space-5);color:var(--ink-soft);">Cả ba con đường đều quên hỏi bạn <span class="hl">một câu duy nhất</span>: bạn đã làm gì suốt 5 năm trong văn phòng?</p>
-
-      <p style="font-family:var(--font-headline);font-size:clamp(22px,2.8vw,32px);font-weight:600;margin-top:var(--space-6);color:var(--blue-deep);line-height:1.3;">Chỉ có <em class="em-gold">một con đường</em> tận dụng được chính kỹ năng bạn đã có ở 9-5.</p>
-
-      <p class="body-l" style="margin-top:var(--space-3);color:var(--ink-soft);">Không học mới. Không cần vốn. Không cạnh tranh giá toàn cầu. Làm song song giờ hành chính được. Có người trả tiền cho nó ngay trong 30 ngày tới.</p>
-
-      <p class="bridge-hook">Đây là con đường đó.</p>
-    </div>
-  </div>
-</section>
-
-<!-- 8. VA REVEAL -->
+<!-- 7. VA REVEAL -->
 <section class="section va-reveal-section" id="va-la-gi">
   <div class="container">
     <div class="reading">
       <p class="eyebrow">TRỢ LÝ TỪ XA</p>
-      <h2>Đây là <em class="em-gold">trợ lý từ xa</em>.<br>Không có gì khác hơn thế.</h2>
+      <h2>Cái thứ 2 đó là <em class="em-gold">trợ lý từ xa</em>.<br>Một công việc bạn làm song song, không cần bỏ 9-5.</h2>
     </div>
 
     <div class="va-grid" style="max-width:1080px;margin-left:auto;margin-right:auto;">
       <div class="va-text">
-        <p>Hãy nghĩ tất cả những việc bạn đang làm mỗi ngày tại công ty. Soạn email cho sếp, sắp xếp lịch họp, chuẩn bị tài liệu, theo dõi tiến độ công việc.</p>
-        <p>Bây giờ tưởng tượng: thay vì làm những việc đó cho công ty của người khác, bạn làm chính những việc đó <span class="hl">cho một founder đang xây dựng doanh nghiệp riêng của họ</span>.</p>
-        <p>Đó là trợ lý từ xa. Tiếng Anh: <strong>Virtual Assistant</strong>. Viết tắt: <strong>VA</strong>.</p>
-        <p>Gọi là "từ xa" vì bạn không cần ngồi chung văn phòng với họ. Bạn làm việc qua email, Notion, Google Drive, Slack. Chính những công cụ rất nhiều công ty hành chính đang dùng mỗi ngày.</p>
+        <p>Trợ lý từ xa, tiếng Anh là <strong>Virtual Assistant</strong>, viết tắt <strong>VA</strong>. Là người làm những việc văn phòng cho một founder đang xây doanh nghiệp riêng.</p>
+        <p>Soạn email, sắp xếp lịch họp, chuẩn bị tài liệu, theo dõi tiến độ. <span class="hl">Chính những việc bạn đã làm 5 năm qua trong văn phòng</span>.</p>
+        <p>Gọi là "từ xa" vì bạn không cần ngồi chung văn phòng với họ. Làm việc qua email, Notion, Google Drive, Slack. Chính những công cụ rất nhiều công ty hành chính đang dùng mỗi ngày.</p>
+        <p><span class="hl">2 đến 3 tiếng mỗi ngày</span>, ngoài 9-5. Không động chạm công việc chính. Bạn vẫn nhận lương hàng tháng, vẫn có chỗ ngồi, vẫn có team. Cái thứ 2 lớn dần song song, không ép bạn phải quyết bất cứ điều gì hôm nay.</p>
         <p style="font-style:italic;color:var(--ink-soft);"><strong style="color:var(--ink);">KHÔNG phải</strong> chatbot AI. Trợ lý từ xa là người thật, làm việc thật, cho founder thật.</p>
       </div>
       <div class="va-image-wrap">
@@ -441,6 +410,28 @@ details p:last-child{margin-bottom:0;}
           <li>cần học một kỹ năng hoàn toàn mới từ con số 0</li>
         </ul>
       </div>
+    </div>
+  </div>
+</section>
+
+<!-- 8. WHY VA, NOT OTHER OPTIONS -->
+<section class="section bridge-section" id="tai-sao-va">
+  <div class="container">
+    <div class="reading">
+      <p class="eyebrow">TẠI SAO LÀ VA, KHÔNG PHẢI CON ĐƯỜNG KHÁC</p>
+      <h2>Phần lớn lựa chọn mà người ta hay gợi ý<br><em class="em-gold">đều bắt bạn học lại từ đầu.</em></h2>
+
+      <ul class="ba-list" style="margin-top:var(--space-5);">
+        <li><b style="color:var(--ink);">Kinh doanh online, affiliate, kiếm tiền online</b>. Bạn phải học chạy quảng cáo, kéo lưu lượng truy cập, tối ưu chuyển đổi. 6 đến 12 tháng học. Tỷ lệ thành công thấp. Phần lớn bỏ giữa chừng.</li>
+        <li><b style="color:var(--ink);">Bán hàng dropshipping, nhập hàng về bán</b>. Bạn phải học vận hành chuỗi cung ứng, chăm sóc đơn hàng, đổi trả, quảng cáo. Cần một số vốn ban đầu để nhập hàng. Rủi ro hàng tồn.</li>
+        <li><b style="color:var(--ink);">Freelance trên các sàn quốc tế</b>. Bạn cạnh tranh với người làm 4 đến 5 đô một giờ. Người Việt mới vào, 0 đánh giá, gần như không có cửa thắng những hồ sơ trong tháng đầu.</li>
+      </ul>
+
+      <p class="body-l" style="margin-top:var(--space-5);color:var(--ink-soft);">Cả ba con đường đều quên hỏi bạn <span class="hl">một câu duy nhất</span>: bạn đã làm gì suốt 5 năm trong văn phòng?</p>
+
+      <p style="font-family:var(--font-headline);font-size:clamp(22px,2.8vw,32px);font-weight:600;margin-top:var(--space-6);color:var(--blue-deep);line-height:1.3;">VA là <em class="em-gold">con đường duy nhất</em> tận dụng được chính kỹ năng bạn đã có ở 9-5.</p>
+
+      <p class="body-l" style="margin-top:var(--space-3);color:var(--ink-soft);">Không học mới. Không cần vốn. Không cạnh tranh giá toàn cầu. Làm song song giờ hành chính được. Có người trả tiền cho nó ngay trong 30 ngày tới.</p>
     </div>
   </div>
 </section>
@@ -611,8 +602,8 @@ details p:last-child{margin-bottom:0;}
   <div class="container">
     <div class="reading" style="margin-bottom:var(--space-5);text-align:center;">
       <p class="eyebrow" style="text-align:center;display:block;">ĐĂNG KÝ VASK</p>
-      <h2>Hôm nay 333.000đ.<br><em class="em-gold">Tri ân 24 giờ dành riêng cho follower @thy.grows.</em></h2>
-      <p class="body-l" style="margin-top:var(--space-3);color:var(--ink-soft);max-width:680px;margin-left:auto;margin-right:auto;">Đây là trang đăng ký riêng cho follower nhận được link qua DM. Trong 24 giờ kể từ lần đầu bạn mở trang này, VASK ở mức 333.000đ. Sau đó giá quay về 4.500.000đ.</p>
+      <h2>Hôm nay 444.000đ.<br><em class="em-gold">Tri ân 24 giờ dành riêng cho follower @thy.grows.</em></h2>
+      <p class="body-l" style="margin-top:var(--space-3);color:var(--ink-soft);max-width:680px;margin-left:auto;margin-right:auto;">Đây là trang đăng ký riêng cho follower nhận được link qua DM. Trong 24 giờ kể từ lần đầu bạn mở trang này, VASK ở mức 444.000đ. Sau đó giá quay về 4.500.000đ.</p>
       <p class="body-l" style="margin-top:var(--space-3);color:var(--ink-soft);max-width:680px;margin-left:auto;margin-right:auto;">Đây là 8 thứ bạn nhận. Mỗi thứ có giá trị riêng. Cộng lại bên dưới.</p>
     </div>
 
@@ -706,7 +697,7 @@ details p:last-child{margin-bottom:0;}
     <!-- PAY TODAY ANCHOR -->
     <div class="price-anchor reveal" style="max-width:720px;margin:var(--space-6) auto 0;">
       <p class="pay-today-label">Bạn đầu tư hôm nay</p>
-      <span class="new-price">333.000đ</span>
+      <span class="new-price">444.000đ</span>
       <span class="save-badge">✓ Tiết kiệm 4.167.000đ</span>
 
       <p class="cd-eyebrow" style="margin-top:var(--space-4);">Ưu đãi 24 giờ dành riêng cho follower @thy.grows</p>
@@ -730,10 +721,10 @@ details p:last-child{margin-bottom:0;}
 
       <div class="bank-grid" style="display:grid;grid-template-columns:240px 1fr;gap:var(--space-5);align-items:start;margin-bottom:var(--space-5);">
         <div class="qr-wrap" style="border-radius:4px;overflow:hidden;background:#fff;">
-          <img src="assets/qr-thy.jpg" alt="Mã QR chuyển khoản 333.000đ cho Minh Thy" loading="lazy" style="width:100%;height:auto;display:block;">
+          <img src="assets/qr-thy.jpg" alt="Mã QR chuyển khoản 444.000đ cho Minh Thy" loading="lazy" style="width:100%;height:auto;display:block;">
         </div>
         <div class="bank-details">
-          <p class="eyebrow" style="display:block;color:var(--blue);">BƯỚC 1 . CHUYỂN KHOẢN 333.000đ</p>
+          <p class="eyebrow" style="display:block;color:var(--blue);">BƯỚC 1 . CHUYỂN KHOẢN 444.000đ</p>
           <ul style="list-style:none;margin-top:var(--space-3);">
             <li style="padding:10px 0;border-bottom:1px dashed var(--cream-deep);display:flex;flex-direction:column;gap:2px;">
               <span style="font-family:var(--font-mono);font-size:12px;color:var(--ink-soft);letter-spacing:.05em;text-transform:uppercase;">Ngân hàng</span>
@@ -844,11 +835,11 @@ details p:last-child{margin-bottom:0;}
     <div style="text-align:left;margin-top:var(--space-5);">
       <p class="body-l" style="font-style:italic;margin-bottom:var(--space-4);">Thy viết bài này vì Thy biết cảm giác đó. Ngồi trước màn hình. Biết mình cần thay đổi điều gì đó. Nhưng không biết bắt đầu từ đâu. Và sợ rằng <span class="hl">nếu không làm gì bây giờ, một năm nữa mình vẫn ở đúng chỗ này</span>.</p>
       <p class="body-l" style="font-style:italic;margin-bottom:var(--space-4);">Bạn không cần bỏ 9-5 để có tự do. Bạn cần xây cái thứ 2 trong lúc vẫn còn cái thứ 1 làm điểm tựa. Và cái thứ 2 đó là <span class="hl">trợ lý từ xa</span>.</p>
-      <p class="body-l" style="font-style:italic;">3 buổi khởi động. <span class="hl">333.000đ.</span> Một quyết định nhỏ hôm nay. Một cánh cửa khác mở ra trong 30 ngày.</p>
+      <p class="body-l" style="font-style:italic;">3 buổi khởi động. <span class="hl">444.000đ.</span> Một quyết định nhỏ hôm nay. Một cánh cửa khác mở ra trong 30 ngày.</p>
     </div>
 
     <div style="margin-top:var(--space-6);">
-      <a href="#dang-ky" class="btn-primary" style="font-size:19px;padding:22px 48px;">Đăng ký VASK . 333.000đ</a>
+      <a href="#dang-ky" class="btn-primary" style="font-size:19px;padding:22px 48px;">Đăng ký VASK . 444.000đ</a>
     </div>
 
     <p class="founder-signature" style="margin-top:var(--space-5);">Much Love, Thy.</p>
